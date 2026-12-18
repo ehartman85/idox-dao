@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>iDOX DAO Tooling Station</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --danger:#ef4444; --border:#334155; }
+  * { box-sizing:border-box; font-family:system-ui,sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); padding:1.5rem 1rem; }
+  .wrap { max-width:900px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1.25rem; margin-bottom:1rem; }
+  .row { display:flex; gap:.65rem; flex-wrap:wrap; align-items:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.75rem; margin-top:.75rem; }
+  input, select { width:100%; background:#0b1220; color:var(--text); border:1px solid var(--border); border-radius:8px; padding:.55rem .7rem; }
+  button { background:var(--accent); color:#052e16; border:none; border-radius:8px; padding:.55rem .9rem; font-weight:700; cursor:pointer; }
+  button.sec { background:#334155; color:var(--text); }
+  button.no { background:var(--danger); color:#fff; }
+  .pill { font-family:monospace; font-size:.82rem; color:var(--muted); }
+  pre { background:#0b1220; padding:.75rem; border-radius:8px; overflow-x:auto; font-size:.82rem; white-space:pre-wrap; }
+  .prop { border:1px solid var(--border); border-radius:10px; padding:.9rem; margin-top:.75rem; background:#0b1220; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="row" style="justify-content:space-between;">
+      <div>
+        <h1 style="margin:0;font-size:1.35rem">iDOX DAO Tooling Station</h1>
+        <span id="realmLabel" class="pill"></span>
+      </div>
+      <div class="row">
+        <select id="netSel" style="width:auto;">
+          <option value="mainnet">Mainnet (gnoland-1)</option>
+          <option value="local">Local (gnodev)</option>
+        </select>
+        <button id="connectBtn">Connect Adena</button>
+        <button id="refreshBtn" class="sec">Refresh</button>
+      </div>
+    </div>
+    <div id="acctPill" class="pill" style="margin-top:.5rem">Wallet: Not connected</div>
+  </div>
+
+  <div class="card">
+    <strong>Treasury Firewall &amp; Voter Gate</strong>
+    <div class="grid">
+      <div><span class="pill">Firewall JSON</span><pre id="guardPre">Loading...</pre></div>
+      <div><span class="pill">Voter Gate JSON</span><pre id="gatePre">Loading...</pre></div>
+    </div>
+  </div>
+  <div class="card">
+    <strong>Create Proposal</strong>
+    <div class="grid">
+      <input id="pTitle" placeholder="Title (e.g. Fund Phase 1 Audit)" />
+      <input id="pCid" placeholder="Description CID (e.g. QmSpec)" value="QmSpec" />
+      <select id="pType">
+        <option value="FUND_VAULT">FUND_VAULT</option>
+        <option value="TREASURY_SPEND">TREASURY_SPEND</option>
+        <option value="SIGNAL">SIGNAL</option>
+      </select>
+      <input id="pPayload" placeholder="Amount in ugnot (e.g. 2500000)" />
+      <input id="pRoom" placeholder="Room Ref (e.g. prop-1)" value="prop-1" />
+    </div>
+    <div class="row" style="margin-top:.75rem;">
+      <button id="createBtn">Submit Proposal via Adena</button>
+      <a href="./signer.html" class="pill" style="color:var(--accent)">Open MCP Signer Bridge →</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>Live Proposals</strong>
+    <div id="propsBox" class="pill" style="margin-top:.5rem">Loading...</div>
+  </div>
+
+  <div class="card" id="txCard" style="display:none;">
+    <strong>Last Adena Tx</strong>
+    <pre id="txPre"></pre>
+  </div>
+</div>
+<script>
+const NETS = {
+  mainnet: { rpc: "https://rpc.gno.land:443", realm: "gno.land/r/g1stjpk272rj9nfsca8q7yzeesp7nfv0ysz08mne/dao_station" },
+  local:   { rpc: "http://127.0.0.1:26657",   realm: "gno.land/r/edwin/dao_station" }
+};
+let addr = "";
+const $ = (id) => document.getElementById(id);
+const cfg = () => NETS[$("netSel").value];
+
+async function qRender(subpath) {
+  const data = btoa(`${cfg().realm}:${subpath}`);
+  const r = await fetch(cfg().rpc, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "abci_query", params: { path: "vm/qrender", data } })
+  });
+  const j = await r.json();
+  const val = j?.result?.response?.ResponseBase?.Data;
+  if (!val) throw new Error(j?.result?.response?.ResponseBase?.Error?.value || "Package not enabled yet (check GPAS)");
+  return atob(val);
+}
+
+async function callRealm(func, args) {
+  if (!window.adena || !addr) return alert("Connect Adena first.");
+  $("txCard").style.display = "block";
+  $("txPre").textContent = `Calling ${func}...`;
+  try {
+    const res = await window.adena.DoContract({
+      messages: [{ type: "/vm.m_call", value: { caller: addr, send: "", pkg_path: cfg().realm, func, args: args.map(String) } }],
+      gasFee: 1000000, gasWanted: 10000000, memo: `iDOX DAO: ${func}`
+    });
+    $("txPre").textContent = JSON.stringify(res, null, 2);
+    setTimeout(loadAll, 2500);
+  } catch (e) { $("txPre").textContent = "Error: " + (e?.message || e); }
+}
+async function loadAll() {
+  $("realmLabel").textContent = cfg().realm;
+  try { $("guardPre").textContent = JSON.stringify(JSON.parse(await qRender("json/guard")), null, 2); }
+  catch (e) { $("guardPre").textContent = e.message; }
+  try { $("gatePre").textContent = JSON.stringify(JSON.parse(await qRender("json/gate")), null, 2); }
+  catch (e) { $("gatePre").textContent = e.message; }
+  try {
+    const list = JSON.parse(await qRender("json/proposals"));
+    if (!list.length) { $("propsBox").innerHTML = "<p>No proposals yet.</p>"; return; }
+    $("propsBox").innerHTML = list.map(p => `
+      <div class="prop">
+        <div><strong>#${p.id} — ${p.title}</strong> <span class="pill">[${p.status}]</span></div>
+        <div class="pill" style="margin:.3rem 0">Action: ${p.action_type} (${p.action_payload || "none"}) | Yes: ${p.yes_votes} | No: ${p.no_votes} | Abstain: ${p.abstain_votes}</div>
+        <div class="row">
+          <button onclick="callRealm('Vote',[${p.id},1])">Vote Yes</button>
+          <button class="no" onclick="callRealm('Vote',[${p.id},2])">Vote No</button>
+          <button class="sec" onclick="callRealm('Finalize',[${p.id}])">Finalize</button>
+          <button class="sec" onclick="callRealm('Execute',[${p.id}])">Execute</button>
+        </div>
+      </div>`).join("");
+  } catch (e) { $("propsBox").textContent = e.message; }
+}
+
+$("connectBtn").onclick = async () => {
+  if (!window.adena) return alert("Adena wallet not detected.");
+  await window.adena.AddEstablish("iDOX DAO Tooling Station");
+  const a = await window.adena.GetAccount();
+  addr = a?.data?.address || "";
+  $("acctPill").textContent = addr ? `Wallet: ${addr}` : "Connection failed";
+};
+$("createBtn").onclick = () => callRealm("CreateProposal", [$("pTitle").value, $("pCid").value, $("pType").value, $("pPayload").value, $("pRoom").value]);
+$("refreshBtn").onclick = loadAll;
+$("netSel").onchange = loadAll;
+loadAll();
+</script>
+</body>
+</html>
