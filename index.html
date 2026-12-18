@@ -62,7 +62,7 @@
   pre { background:var(--parchment); border:1px solid var(--sand); padding:.75rem; border-radius:10px; overflow-x:auto; font-size:.78rem; margin:.5rem 0 0; }
 
   .pulse-bar { width:100%; background:#183126; color:#E7F0EB; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; border-bottom:1px solid #244234; }
-  .pulse-in { max-width:1180px; margin:0 auto; padding:.4rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; overflow-x:auto; white-space:nowrap; }
+  .pulse-in { max-width:1280px; margin:0 auto; padding:.4rem 1.25rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; overflow-x:auto; white-space:nowrap; }
   .pulse-items { display:flex; align-items:center; gap:1.1rem; }
   .pulse-dot { width:8px; height:8px; border-radius:999px; background:#34d399; box-shadow:0 0 6px #34d399; display:inline-block; animation:pulse 2s infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
@@ -71,8 +71,8 @@
   .pulse-pill { padding:.15rem .5rem; border-radius:999px; background:rgba(255,255,255,.1); color:#A7F3D0; font-size:10px; font-weight:700; }
   .pulse-link { display:inline-flex; align-items:center; gap:.3rem; padding:.18rem .65rem; border-radius:999px; background:rgba(255,255,255,.1); color:#E7F0EB; font-weight:700; flex-shrink:0; }
   .pulse-link:hover { background:rgba(255,255,255,.2); }
-  .topbar-in { max-width:1180px; }
-  .wrap { max-width:1180px; }
+  .topbar-in { max-width:1280px; }
+  .wrap { max-width:1280px; }
   .brand-row { display:flex; align-items:center; gap:1rem; flex-wrap:wrap; }
   .vdiv { width:1px; height:24px; background:#DCE5E0; display:inline-block; }
   .domain-tag { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10px; padding:.12rem .4rem; border-radius:5px; background:#F1F5F3; color:#4A6356; border:1px solid #DCE5E0; }
@@ -130,7 +130,7 @@
             <h1>IDOX DAO Station</h1>
             <span class="domain-tag">dao.idox.studio</span>
           </div>
-          <small>Governance, Multisigs &amp; Treasury Firewalls on Gno.land</small>
+          <small>Community Voting, Shared Wallets &amp; Safety Caps</small>
         </div>
       </div>
       <span class="vdiv" aria-hidden="true"></span>
@@ -144,8 +144,8 @@
 
     <div class="row">
       <div class="seg-net" role="group" aria-label="Network Switcher">
-        <button id="net-btn-mainnet" class="seg-btn active" onclick="switchNetwork('mainnet')">Mainnet (gnoland-1)</button>
-        <button id="net-btn-local" class="seg-btn" onclick="switchNetwork('local')">Local (gnodev)</button>
+        <button id="net-btn-mainnet" class="seg-btn active" onclick="switchNetwork('mainnet')">Mainnet</button>
+        <button id="net-btn-local" class="seg-btn" onclick="switchNetwork('local')">Local</button>
       </div>
       <button id="demoBtn" class="pill-btn ghost">Demo Mode: OFF</button>
       <button id="connectBtn" class="pill-btn">
@@ -164,110 +164,110 @@
 
   <div class="row between" style="margin-bottom:.85rem;">
     <div class="row">
-      <span id="acctPill" class="pill">Wallet: Read-Only</span>
+      <span id="acctPill" class="pill">Browsing Mode (Connect Wallet to Vote or Post)</span>
       <span id="realmLabel" class="mono"></span>
     </div>
-    <button id="refreshBtn" class="sec">Refresh On-Chain State</button>
+    <button id="refreshBtn" class="sec">Refresh</button>
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="showTab('proposals',this)">Proposals &amp; Firewall</button>
-    <button class="tab-btn" onclick="showTab('multisig',this)">Multisig Factory</button>
-    <button class="tab-btn" onclick="showTab('boards',this)">Boards &amp; Messaging</button>
-    <button class="tab-btn" onclick="showTab('signer',this)">MCP Signer Bridge</button>
+    <button class="tab-btn active" onclick="showTab('proposals',this)">Proposals &amp; Safety Rules</button>
+    <button class="tab-btn" onclick="showTab('multisig',this)">Shared Wallets</button>
+    <button class="tab-btn" onclick="showTab('boards',this)">Community Boards</button>
+    <button class="tab-btn" onclick="showTab('signer',this)">AI Assistant Signer</button>
   </div>
   <section id="pane-proposals" class="pane active">
     <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-lbl">Max Single Payout</div><div id="kMax" class="kpi-val">—</div><div class="kpi-note">Per-execution hard cap</div></div>
-      <div class="kpi"><div class="kpi-lbl">Rolling Spend Window</div><div id="kWin" class="kpi-val">—</div><div id="kSpent" class="kpi-note">Window usage</div></div>
-      <div class="kpi"><div class="kpi-lbl">Cooldown &amp; Status</div><div id="kStatus" class="kpi-val">—</div><div id="kCool" class="kpi-note">Circuit breaker state</div></div>
-      <div class="kpi"><div class="kpi-lbl">Voter Gate</div><div id="kGate" class="kpi-val">—</div><div class="kpi-note">Soulbound / Council gate</div></div>
+      <div class="kpi"><div class="kpi-lbl">Max Per Payout</div><div id="kMax" class="kpi-val">—</div><div class="kpi-note">Largest single release allowed</div></div>
+      <div class="kpi"><div class="kpi-lbl">24-Hour Spend Cap</div><div id="kWin" class="kpi-val">—</div><div id="kSpent" class="kpi-note">Spent so far today</div></div>
+      <div class="kpi"><div class="kpi-lbl">Safety Status</div><div id="kStatus" class="kpi-val">—</div><div id="kCool" class="kpi-note">Wait time between payouts</div></div>
+      <div class="kpi"><div class="kpi-lbl">Who Can Vote</div><div id="kGate" class="kpi-val">—</div><div class="kpi-note">Verified member requirement</div></div>
     </div>
 
     <div class="card">
-      <h2>Create Governance Proposal</h2>
-      <p class="sub">Proposals pass through quorum + timelock before executing against the <code>p/.../guard</code> treasury firewall.</p>
+      <h2>Start a Proposal</h2>
+      <p class="sub">Community members vote on your proposal. Once approved, automatic safety caps protect the treasury before any funds move.</p>
       <div class="grid">
-        <div><label>Proposal Title</label><input id="pTitle" placeholder="e.g. Fund Phase 1 Security Audit" /></div>
-        <div><label>Action Type</label>
+        <div><label>Proposal Title</label><input id="pTitle" placeholder="e.g. Fund Community Security Review" /></div>
+        <div><label>What should this proposal do?</label>
           <select id="pType">
-            <option value="FUND_VAULT">FUND_VAULT (Spawn Milestone Escrow)</option>
-            <option value="TREASURY_SPEND">TREASURY_SPEND (Direct Guarded Draw)</option>
-            <option value="SIGNAL">SIGNAL (Governance Poll)</option>
+            <option value="FUND_VAULT">Fund a Milestone Project (Protected Escrow)</option>
+            <option value="TREASURY_SPEND">Send a Direct Treasury Payment</option>
+            <option value="SIGNAL">Community Poll (No Funds Moved)</option>
           </select>
         </div>
-        <div><label>Amount in GNOT (auto-converts to ugnot)</label><input id="pGnot" type="number" step="0.1" min="0" value="2.5" /><span id="pUgnotHint" class="mono">= 2,500,000 ugnot</span></div>
-        <div><label>Spec CID (IPFS / Hash)</label><input id="pCid" value="QmSpecV1" /></div>
-        <div><label>Linked Discussion Room</label><input id="pRoom" value="board-1" /></div>
+        <div><label>Requested Amount (GNOT)</label><input id="pGnot" type="number" step="0.1" min="0" placeholder="e.g. 2.5" /><span id="pUgnotHint" class="mono">Leave blank for a non-funding poll</span></div>
+        <div><label>Project Plan Link or Reference</label><input id="pCid" placeholder="Paste a link or document ID (optional)" /></div>
+        <div><label>Discussion Topic Name</label><input id="pRoom" placeholder="e.g. general" /></div>
       </div>
       <div class="row" style="margin-top:.85rem;">
-        <button id="createPropBtn">Submit Proposal via Adena</button>
+        <button id="createPropBtn">Submit Proposal</button>
       </div>
     </div>
 
     <div class="card">
       <h2>Live Proposals</h2>
-      <p class="sub">Vote Yes/No, finalize after voting closes, and execute once timelock clears.</p>
+      <p class="sub">Review open proposals, cast your vote, and trigger payouts once voting passes.</p>
       <div id="propsBox" class="sub">Loading proposals...</div>
     </div>
   </section>
 
   <section id="pane-multisig" class="pane">
     <div class="card">
-      <h2>Create M-of-N Multisig</h2>
-      <p class="sub">Spin up a dedicated on-chain council multisig for parameter setup, disputes, or emergency pause authority.</p>
+      <h2>Create a Shared Wallet</h2>
+      <p class="sub">Set up a joint wallet where multiple team members must approve before funds or settings can change.</p>
       <div class="grid">
-        <div><label>Multisig Name</label><input id="msName" placeholder="e.g. Core Grants Council 2-of-3" /></div>
-        <div><label>Signer Addresses (comma-separated g1...)</label><input id="msSigners" placeholder="g1..., g1..., g1..." /></div>
-        <div><label>Approval Threshold (M)</label><input id="msThresh" type="number" min="1" value="2" /></div>
+        <div><label>Shared Wallet Name</label><input id="msName" placeholder="e.g. Community Treasury (2 of 3)" /></div>
+        <div><label>Team Wallet Addresses (comma-separated)</label><input id="msSigners" placeholder="g1..., g1..., g1..." /></div>
+        <div><label>Approvals Required</label><input id="msThresh" type="number" min="1" value="2" /></div>
       </div>
-      <div class="row" style="margin-top:.85rem;"><button id="createMsBtn">Deploy Multisig</button></div>
+      <div class="row" style="margin-top:.85rem;"><button id="createMsBtn">Create Shared Wallet</button></div>
     </div>
 
     <div class="card">
-      <h2>Propose Multisig Action</h2>
-      <p class="sub">Signers propose transfers, realm calls, or signals; execution unlocks once M approvals are recorded.</p>
+      <h2>Request a Shared Wallet Action</h2>
+      <p class="sub">Any member can suggest a payment or action. It goes through once enough team members click Approve.</p>
       <div class="grid">
-        <div><label>Multisig ID</label><input id="msId" type="number" min="1" value="1" /></div>
-        <div><label>Action Type</label>
-          <select id="msAct"><option>TRANSFER</option><option>CALL_REALM</option><option>SIGNAL</option></select>
+        <div><label>Shared Wallet #</label><input id="msId" type="number" min="1" value="1" /></div>
+        <div><label>What should this proposal do?</label>
+          <select id="msAct"><option value="TRANSFER">Send Payment</option><option value="CALL_REALM">Update App Settings</option><option value="SIGNAL">Team Sign-Off / Note</option></select>
         </div>
-        <div><label>Target Address or Realm</label><input id="msTarget" placeholder="g1... or gno.land/r/..." /></div>
-        <div><label>Amount (e.g. 500000ugnot)</label><input id="msAmt" placeholder="500000ugnot" /></div>
-        <div><label>Memo / Reason</label><input id="msMemo" placeholder="Tranche approval / policy update" /></div>
+        <div><label>Recipient Wallet or App</label><input id="msTarget" placeholder="Recipient address (g1...)" /></div>
+        <div><label>Amount (GNOT)</label><input id="msAmt" type="number" step="0.1" min="0" placeholder="e.g. 0.5" /></div>
+        <div><label>Note / Reason</label><input id="msMemo" placeholder="e.g. Designer milestone payment" /></div>
       </div>
-      <div class="row" style="margin-top:.85rem;"><button id="proposeMsBtn">Propose Action</button></div>
+      <div class="row" style="margin-top:.85rem;"><button id="proposeMsBtn">Request Approval</button></div>
     </div>
 
     <div class="card">
-      <h2>Active Multisigs</h2>
+      <h2>Active Shared Wallets</h2>
       <div id="msBox" class="sub">Loading multisigs...</div>
     </div>
   </section>
   <section id="pane-boards" class="pane">
     <div class="card">
-      <h2>Create Board or Private Vault Room</h2>
-      <p class="sub">Powered by <code>p/.../rooms</code> — public proposal boards or E2EE private council rooms.</p>
+      <h2>Start a Discussion Board</h2>
+      <p class="sub">Create a public community forum or an encrypted private room for verified project members.</p>
       <div class="grid">
-        <div><label>Room ID</label><input id="rId" placeholder="e.g. prop-12 or council-ops" /></div>
-        <div><label>Mode</label>
-          <select id="rMode"><option value="1">1 — PUBLIC_BOARD</option><option value="2">2 — PRIVATE_VAULT (E2EE)</option></select>
+        <div><label>Board Name</label><input id="rId" placeholder="e.g. grant-ideas or team-chat" /></div>
+        <div><label>Privacy</label>
+          <select id="rMode"><option value="1">Public Forum (Anyone can read)</option><option value="2">Private Room (Encrypted for members)</option></select>
         </div>
-        <div><label>Gate Rule</label><input id="rGate" value="OPEN" placeholder="OPEN or MASTER_ELEC:FL" /></div>
-        <div><label>Context Ref (Proposal / Vault)</label><input id="rCtx" value="dao-main" /></div>
+        <div><label>Who Can Post</label><input id="rGate" placeholder="Leave blank for open, or enter a badge name" /></div>
+        <div><label>Related Project or Proposal (Optional)</label><input id="rCtx" placeholder="e.g. Proposal #1" /></div>
       </div>
-      <div class="row" style="margin-top:.85rem;"><button id="createRoomBtn">Create Room</button></div>
+      <div class="row" style="margin-top:.85rem;"><button id="createRoomBtn">Create Board</button></div>
     </div>
 
     <div class="card">
-      <h2>Post to Room</h2>
+      <h2>Join the Conversation</h2>
       <div class="grid">
-        <div><label>Room ID</label><input id="postRoomId" value="board-1" /></div>
-        <div><label>Message or IPFS CID</label><input id="postBody" placeholder="Share proposal feedback, audit link, or status update..." /></div>
+        <div><label>Board Name</label><input id="postRoomId" value="board-1" placeholder="Board name" /></div>
+        <div><label>Your Message</label><input id="postBody" placeholder="Write an update, question, or feedback..." /></div>
       </div>
       <div class="row" style="margin-top:.85rem;">
-        <button id="postBtn">Post via Adena</button>
-        <button id="loadRoomBtn" class="sec">Load Thread</button>
+        <button id="postBtn">Post Message</button>
+        <button id="loadRoomBtn" class="sec">View Messages</button>
       </div>
       <div id="roomsBox" style="margin-top:.85rem;" class="sub">Loading rooms...</div>
     </div>
@@ -275,13 +275,13 @@
 
   <section id="pane-signer" class="pane">
     <div class="card">
-      <h2>MCP Unsigned Transaction Signer Bridge</h2>
-      <p class="sub">Paste unsigned <code>MsgCall</code> JSON from <code>idox-mcp</code> (<code>idox_build_proposal_tx</code>, <code>idox_build_vote_tx</code>, or <code>idox_build_submit_tx</code>). Inspect the plain-English summary before signing with Adena.</p>
-      <label>Unsigned MsgCall JSON</label>
+      <h2>AI Assistant Transaction Reviewer</h2>
+      <p class="sub">If an AI assistant drafted a transaction for you, paste it below to review what it does in plain English before approving it in your wallet.</p>
+      <label>Drafted Transaction</label>
       <textarea id="mcpJson" placeholder='{"type":"/vm.m_call","caller":"g1...","pkg_path":"gno.land/r/.../dao_station","func":"Vote","args":["1","1"]}'></textarea>
       <div class="row" style="margin-top:.75rem;">
-        <button id="previewMcpBtn" class="sec">Parse &amp; Preview</button>
-        <button id="signMcpBtn">Sign &amp; Broadcast via Adena</button>
+        <button id="previewMcpBtn" class="sec">Review in Plain English</button>
+        <button id="signMcpBtn">Approve &amp; Send</button>
       </div>
       <div id="mcpPreview" class="item" style="display:none;"></div>
     </div>
@@ -438,7 +438,7 @@ async function loadRoom() {
 
 async function loadAll() {
   $("realmLabel").textContent = cfg().dao;
-  $("gpasBanner").className = "stack-banner"; $("gpasBanner").innerHTML = `<span><strong>${activeNet === "mainnet" ? "Gno.land Mainnet (gnoland-1)" : "Local Devnet (gnodev)"}:</strong> <code>p/dao</code>, <code>p/guard</code>, and <code>r/dao_station</code> synced.</span><span class="pill">${demo ? "DEMO PREVIEW" : "LIVE RPC"}</span>`;
+  $("gpasBanner").className = "stack-banner"; $("gpasBanner").innerHTML = `<span><strong>${activeNet === "mainnet" ? "Gno.land Mainnet" : "Local Devnet (gnodev)"}:</strong> <code>p/dao</code>, <code>p/guard</code>, and <code>r/dao_station</code> synced.</span><span class="pill">${demo ? "DEMO PREVIEW" : "LIVE RPC"}</span>`;
   if (demo) {
     renderGuard(DEMO.guard);
     $("kGate").textContent = DEMO.gate.type;
@@ -447,23 +447,37 @@ async function loadAll() {
     loadRoom();
     return;
   }
+  let liveOk = false;
   try {
     renderGuard(JSON.parse(await qRender(cfg().dao, "json/guard")));
-    const g = JSON.parse(await qRender(cfg().dao, "json/gate"));
-    $("kGate").textContent = g.type || g.mode || "Active";
-    renderProps(JSON.parse(await qRender(cfg().dao, "json/proposals")));
+    liveOk = true;
   } catch (e) {
+    $("kMax").textContent = $("kWin").textContent = $("kStatus").textContent = "—";
+  }
+  try {
+    const g = JSON.parse(await qRender(cfg().dao, "json/gate"));
+    $("kGate").textContent = g.type || g.mode || "Verified Members";
+  } catch (_) {
+    $("kGate").textContent = liveOk ? "Verified Members" : "—";
+  }
+  try {
+    const raw = await qRender(cfg().dao, "json/proposals");
+    const parsed = JSON.parse(raw);
+    renderProps(Array.isArray(parsed) ? parsed : (parsed.proposals || []));
+    liveOk = true;
+  } catch (e) {
+    $("propsBox").textContent = liveOk ? "No proposals submitted yet." : "Unable to load proposals (" + e.message + ").";
+  }
+  if (!liveOk) {
     $("gpasBanner").className = "stack-banner warn";
-    $("gpasBanner").innerHTML = `<span><strong>Mainnet Stack:</strong> <code>p/dao</code> &amp; <code>p/guard</code> are <strong>LIVE</strong> · <code>r/dao_station</code> pending GPAS (${e.message}).</span><a href="https://gpas.gno.land/?path=${cfg().dao}" target="_blank" style="text-decoration:underline;font-weight:700;">Check GPAS queue →</a>`;
-    $("kMax").textContent = $("kWin").textContent = $("kStatus").textContent = $("kGate").textContent = "Pending";
-    $("propsBox").textContent = "Waiting for GPAS approval on dao_station.";
+    $("gpasBanner").innerHTML = `<span><strong>Connection Notice:</strong> Could not read <code>r/dao_station</code> from ${cfg().rpc}.</span><button class="sec" onclick="loadAll()">Retry</button>`;
   }
   try { renderMultisigs(JSON.parse(await qRender(cfg().ms, "json/multisigs"))); }
   catch (e) { $("msBox").textContent = "Multisig realm not yet live on this network (" + e.message + ")."; }
   loadRoom();
 }
 
-$("pGnot").oninput = () => { $("pUgnotHint").textContent = `= ${Math.round(Number($("pGnot").value || 0) * 1e6).toLocaleString()} ugnot`; };
+$("pGnot").oninput = () => { const v = Number($("pGnot").value || 0); $("pUgnotHint").textContent = v > 0 ? `Will request ${v.toLocaleString()} GNOT` : "Leave blank for a non-funding poll"; };
 $("demoBtn").onclick = () => { demo = !demo; $("demoBtn").textContent = `Demo Mode: ${demo ? "ON" : "OFF"}`; loadAll(); };
 $("connectBtn").onclick = async () => {
   if (!window.adena) return alert("Adena wallet not detected.");
@@ -472,10 +486,10 @@ $("connectBtn").onclick = async () => {
   addr = a?.data?.address || "";
   $("acctPill").textContent = addr ? `Wallet: ${addr.slice(0,10)}…${addr.slice(-6)}` : "Wallet: Failed";
 };
-$("createPropBtn").onclick = () => callRealm(cfg().dao, "CreateProposal", [$("pTitle").value, $("pCid").value, $("pType").value, String(Math.round(Number($("pGnot").value || 0) * 1e6)), $("pRoom").value]);
+$("createPropBtn").onclick = () => callRealm(cfg().dao, "CreateProposal", [$("pTitle").value.trim(), $("pCid").value.trim() || "none", $("pType").value, String(Math.round(Number($("pGnot").value || 0) * 1e6)), $("pRoom").value.trim() || "general"]);
 $("createMsBtn").onclick = () => callRealm(cfg().ms, "CreateMultisig", [$("msName").value, $("msSigners").value, $("msThresh").value]);
-$("proposeMsBtn").onclick = () => callRealm(cfg().ms, "Propose", [$("msId").value, $("msAct").value, $("msTarget").value, $("msAmt").value, $("msMemo").value]);
-$("createRoomBtn").onclick = () => callRealm(cfg().boards, "CreateRoom", [$("rId").value, $("rMode").value, $("rGate").value, $("rCtx").value]);
+$("proposeMsBtn").onclick = () => { const ug = Math.round(Number($("msAmt").value || 0) * 1e6); callRealm(cfg().ms, "Propose", [$("msId").value, $("msAct").value, $("msTarget").value.trim(), ug ? ug + "ugnot" : "0ugnot", $("msMemo").value.trim()]); };
+$("createRoomBtn").onclick = () => callRealm(cfg().boards, "CreateRoom", [$("rId").value.trim(), $("rMode").value, $("rGate").value.trim() || "OPEN", $("rCtx").value.trim() || "general"]);
 $("postBtn").onclick = () => callRealm(cfg().boards, "PostPublic", [$("postRoomId").value, $("postBody").value]);
 $("loadRoomBtn").onclick = loadRoom;
 $("previewMcpBtn").onclick = () => {
