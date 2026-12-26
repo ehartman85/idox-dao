@@ -178,6 +178,27 @@
     <button class="tab-btn" id="tab-portal-btn" onclick="showTab('portal',this)">DAO Portal</button>
     <button class="tab-btn" onclick="showTab('signer',this)">AI Assistant Signer</button>
   </div>
+    <details id="daoIntroDropdown" style="margin:0 0 1rem 0; background:#FFFDF8; border:1px solid #E6DFD1; border-left:4px solid #1F4D3A; border-radius:12px; padding:0.75rem 1rem;">
+    <summary style="cursor:pointer; font-weight:700; color:#1E2421; list-style:none; display:flex; align-items:center; justify-content:space-between;">
+      <span>So you want to start a DAO? <span style="font-weight:400; color:#5C6459; font-size:0.85rem;">(Click to read the workflow)</span></span>
+      <span style="font-size:0.85rem; color:#1F4D3A;">▾</span>
+    </summary>
+    <div style="margin-top:0.75rem; font-size:0.88rem; line-height:1.55; color:#4A5550; display:grid; gap:0.55rem;">
+      <p style="margin:0;">
+        You've found an ecosystem with a mission that speaks to you, and you want to get behind it and lead directives that push the product forward. Most chains maintain a treasury or community pool that grants funding after a community vote—following a cycle of <strong>discussion, revision, more discussion, and more revision</strong> until the plan is solid.
+      </p>
+      <p style="margin:0;">
+        Once ready, proposals move into the <strong>deposit and voting stage</strong>, where parameters vary by chain: <strong>AtomOne</strong> uses a dynamic ATONE deposit and PHOTON for gas, while <strong>Gno.land</strong> routes proposals through <strong>GovDAO</strong> (membership-gated with standard tx gas and on-chain storage costs).
+      </p>
+      <p style="margin:0;">
+        <strong>If the vote passes:</strong> the treasury you created and assigned on the proposal is funded deterministically after the passing vote. <strong>If the vote fails:</strong> go back to the drawing board—tighten up your language, narrow the scope, and define clear KPIs for the community to review.
+      </p>
+      <p style="margin:0; padding:0.6rem 0.75rem; border-radius:8px; background:#F7F4ED; border:1px solid #E6DFD1; color:#1E2421;">
+        <strong>The IDOX Rule — No Milestones, No Payout:</strong> Inside the IDOX realm and DAO Station, if you can't meet your milestones, you don't get funded. Set attainable, manageable, and genuinely beneficial benchmarks—and use DAO Station's rooms, spending guardrails, and transparent accounting to build lasting trust.
+      </p>
+    </div>
+  </details>
+
   <section id="pane-proposals" class="pane active">
     <div class="kpi-grid">
       <div class="kpi"><div class="kpi-lbl">Max Per Payout</div><div id="kMax" class="kpi-val">—</div><div class="kpi-note">Largest single release allowed</div></div>
